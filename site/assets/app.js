@@ -1030,7 +1030,9 @@ function renderAiOpportunities() {
     ? ` · 当前机会 ${currentCount}${nearCount !== null ? ` · 临近 ${nearCount}` : ""}`
     : hasDisplayable ? " · 机会总数待核验" : "";
   const displayAt = opportunityScanDisplayTimestamp(meta);
-  els.aiOpportunityMeta.textContent = `${aiOpportunityDisplayStatusText(meta)}${coverage}${opportunitySummary}${displayAt ? ` · ${formatDateTime(displayAt)}` : ""}`;
+  const exclusions = Object.entries(meta.exclusions || {});
+  const skipped = exclusions.length ? ` · 跳过 ${exclusions.length} 家（交易历史不足：${exclusions.map(([ticker, item]) => `${ticker}：${item.reason}`).join("；")}）` : "";
+  els.aiOpportunityMeta.textContent = `${aiOpportunityDisplayStatusText(meta)}${coverage}${opportunitySummary}${skipped}${displayAt ? ` · ${formatDateTime(displayAt)}` : ""}`;
   if (items.length) {
     const visible = state.aiOpportunityExpanded ? items : items.slice(0, 6);
     els.aiOpportunityList.innerHTML = visible.map(renderAiOpportunityCard).join("");

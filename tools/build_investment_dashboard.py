@@ -6507,6 +6507,13 @@ def build_dashboard(
     decision_reviews = load_decision_reviews(data_directory)
     manual_execution_reviews = load_manual_execution_reviews(data_directory)
     opportunity_scans = load_opportunity_scans(data_directory)
+    # Optional, independently validated research display layer. Never feed this
+    # back into company_state, Checklist, or Action Guidance construction.
+    local_review = None
+    if (repo_root / "data/local-daily-review/published/latest.json").is_file():
+        from local_daily_review import published_components
+        local_review = published_components(repo_root)
+    public_opportunity_payload = local_review["opportunity_scans.json"] if local_review else opportunity_scans
     registry = load_registry(repo_root / "data" / "report-routing" / "company_registry.json")
     overrides = load_json(
         data_directory / "overrides.json",
@@ -6806,14 +6813,25 @@ def build_dashboard(
     write_json(site_directory / "data" / "model_review_comparison.json", model_review_comparison_snapshot)
     write_json(
         site_directory / "data" / "opportunity_scans.json",
-        public_opportunity_scans(opportunity_scans),
+        public_opportunity_scans(public_opportunity_payload),
     )
+    if local_review:
+        write_json(site_directory / "data" / "sentiment.json", local_review["sentiment.json"])
     opportunity_status_path = data_directory / "opportunity_scan_status.json"
     if opportunity_status_path.is_file():
         write_json(
             site_directory / "data" / "opportunity_scan_status.json",
             load_json(opportunity_status_path, {}),
         )
+    if local_review:
+        # Legacy provider failures must not relabel a validated local result.
+        for component, filename in (("opportunity_scans.json", "opportunity_scan_status.json"),
+                                    ("sentiment.json", "sentiment_status.json")):
+            payload = local_review[component]
+            write_json(site_directory / "data" / filename,
+                       {"schema_version": 1, "source": "local-daily-review", "status": payload["status"],
+                        "generated_at": payload["generated_at"], "scan_generated_at": payload["generated_at"],
+                        "message": "当前页面本地复盘；未调用外部模型 API"})
     quote_path = data_directory / "quotes" / "latest.json"
     if quote_path.is_file():
         # Quotes are runtime input, while site/data is only the rebuildable

@@ -1266,6 +1266,7 @@
     "data/lianying_snips_pypdf_utf8.txt",
     "data/lianying_tencent_quote.txt",
     "data/lianying_xueqiu_quote.txt",
+    "data/local-daily-review/industry_mapping.json",
     "data/mindray/balance.csv",
     "data/mindray/cash.csv",
     "data/mindray/profit.csv",
@@ -1817,6 +1818,7 @@
     "docs/investment-dashboard.md",
     "docs/light-thesis-fresh-evidence-workflow.md",
     "docs/light-thesis-run-metadata.md",
+    "docs/local-daily-review.md",
     "docs/midea-security-identity-correction.md",
     "docs/大模型的下一战：多模态是必然还是过热的叙事.md",
     "local/fundamental-review-full/000333.SZ.json",
@@ -2169,6 +2171,7 @@
     "logs/large_transformer_market_cap_checks_20260708.txt",
     "logs/large_transformer_report_audit_extract_20260708.txt",
     "logs/large_transformer_report_audit_verdict_seed42_20260708.txt",
+    "logs/local-review-readiness-20260920.md",
     "logs/main-report-human-review-20260827.md",
     "logs/main-report-review-local-preview.png",
     "logs/main-report-review-zcode-reuse-preview.png",
@@ -10686,6 +10689,7 @@
     "tests/test_annual_report_dates.py",
     "tests/test_automation_status.py",
     "tests/test_canonical_promotion.py",
+    "tests/test_collect_local_review_input.py",
     "tests/test_current_reports.py",
     "tests/test_dashboard_action_classifier.py",
     "tests/test_dashboard_polish.py",
@@ -10713,6 +10717,7 @@
     "tests/test_light_thesis_signals.py",
     "tests/test_light_thesis_workflow.py",
     "tests/test_local_candidate_dashboard.py",
+    "tests/test_local_daily_review.py",
     "tests/test_local_price_trigger_dashboard.py",
     "tests/test_main_report_candidate_store.py",
     "tests/test_main_report_current_facts.py",
@@ -10753,6 +10758,7 @@
     "tools/build_investment_dashboard.py",
     "tools/build_local_candidate_dashboard.py",
     "tools/build_local_price_trigger_dashboard.py",
+    "tools/collect_local_review_input.py",
     "tools/company_state.py",
     "tools/current_reports.py",
     "tools/dashboard_server.py",
@@ -10780,6 +10786,7 @@
     "tools/light_thesis_run_manifest.py",
     "tools/light_thesis_signals.py",
     "tools/light_thesis_workflow.py",
+    "tools/local_daily_review.py",
     "tools/log-command.sh",
     "tools/main_report_candidate_store.py",
     "tools/main_report_current_facts.py",
@@ -10851,9 +10858,9 @@
     "筛选公司/科创板股召回池/科创板100-去劣筛选-20260517.md",
     "筛选公司/科创板股召回池/通过公司-投资价值排序.md"
   ],
-  "tracked_paths_sha256": "bfef5a918dc5e3a53b38db5c1316b04088285445877746dc16cdb32301aa0807",
+  "tracked_paths_sha256": "661e942f7fc5778d7db5786592b8696808b42cca27d06b20b0a984bdd9e1f298",
   "source_binding": {
     "kind": "git_index_without_manifest",
-    "sha256": "af441f5cc92af3fcbfa7b38db2c3de5aece46c3cf60a0aa863e2091febadb5bf"
+    "sha256": "eeea311e19a641ec375693d53c97632d396e9b9cb60b34e21afb0646527a0c2c"
   }
 }
