@@ -14,7 +14,7 @@
 
 1人 + Claude Code / Codex = 投資リサーチチーム丸ごと。
 
-[実績](#実績) · [なぜAIに直接聞いてはいけないのか](#なぜaiに直接聞いてはいけないのか) · [Skill一覧](#skill一覧20スキル) · [クイックスタート](#クイックスタート) · [レポート](#実際のリサーチレポート) · [設計思想](#設計思想)
+[実績](#実績) · [なぜAIに直接聞いてはいけないのか](#なぜaiに直接聞いてはいけないのか) · [Skill一覧](#skill一覧23スキル) · [クイックスタート](#クイックスタート) · [レポート](#実際のリサーチレポート) · [設計思想](#設計思想)
 
 ---
 
@@ -164,13 +164,14 @@ AIに直接聞けばコンテキストウィンドウは1つです。4つの並�
 
 ---
 
-## Skill一覧（20スキル）
+## Skill一覧（23スキル）
 
 ### 🔬 深掘りリサーチ
 
 | Skill | 目的 | 使用場面 |
 |-------|------|---------|
 | [`/investment-research`](skills/investment-research.md) | 四巨人総合分析 | 上場企業の全方位リサーチ |
+| [`/investment-research-lite`](skills/investment-research-lite.md) | 四巨人分析の簡潔版 | 調査・バリュエーションの要点を短い手順で実行 |
 | [`/investment-team`](skills/investment-team.md) | マルチエージェント並列リサーチチーム | 4エージェント並列——最速かつ最も網羅的 |
 | [`/management-deep-dive`](skills/management-deep-dive.md) | 経営陣の深掘り | 「株を買うことは人を買うこと」——経営陣が鍵となる変数のとき |
 | [`/private-company-research`](skills/private-company-research.md) | 非上場企業リサーチ | アントグループ、SpaceXのような情報の少ない非上場企業のリサーチ |
@@ -188,6 +189,7 @@ AIに直接聞けばコンテキストウィンドウは1つです。4つの並�
 | Skill | 目的 | 使用場面 |
 |-------|------|---------|
 | [`/industry-research`](skills/industry-research.md) | 業界バリューチェーンスキャン | ある業界のバリューチェーン全体の投資機会をマッピング |
+| [`/era-alpha`](skills/era-alpha.md) | 高成長分野の有力企業を発掘 | 決算資料と業界データで成長を検証し、転換点を追跡 |
 | [`/industry-funnel`](skills/industry-funnel.md) | 業界ファネルスクリーニング | 全市場 → 粗選り≤10社 → 最終選定3社、深掘り分析付き |
 | [`/quality-screen`](skills/quality-screen.md) | クオリティスクリーン（7つの厳格指標） | 一流でない企業を素早く排除；個別銘柄 / 業界 / 指数 / テーマのバッチスクリーニングに対応 |
 | [`/bottleneck-hunter`](skills/bottleneck-hunter.md) | サプライチェーンボトルネックハンター | 大きなトレンドから物理的なサプライチェーンのボトルネックと裁定機会を探す |
@@ -209,6 +211,7 @@ AIに直接聞けばコンテキストウィンドウは1つです。4つの並�
 |-------|------|---------|
 | [`/dyp-ask`](skills/dyp-ask.md) | 段永平Q&A | 段永平の思考方法で任意の問いを考える——ビジネス、投資、人生 |
 | [`/financial-data`](skills/financial-data.md) | 財務データの取得とクロスバリデーション | 重要データが2つ以上の独立したソースから得られることを保証；1%超の乖離をアラート |
+| [`/eval-bench`](skills/eval-bench.md) | 投資リサーチの自動評価 | レポートの品質チェック、モデル比較、ブラインド評価の校正 |
 | [`/wechat-article`](skills/wechat-article.md) | WeChat記事ワークフロー | 著者・編集者・読者エージェントが協力して発行可能な記事を制作 |
 
 ---
